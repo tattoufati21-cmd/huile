@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carthage Caverne — Extra virgin olive oil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold:     #b8943f;
+      --gold-2:   #d4af6a;
+      --gold-3:   #edd898;
+      --ink:      #0f0d09;
+      --ink-2:    #1e1a12;
+      --ink-3:    #2d2820;
+      --sand:     #f2ead8;
+      --sand-2:   #e8ddc4;
+      --fog:      rgba(242,234,216,.92);
+      --muted:    #7a6e58;
+      --white:    #ffffff;
+
+      --f-display: 'Bodoni Moda', serif;
+      --f-body:    'DM Sans', sans-serif;
+
+      --ease-out-expo: cubic-bezier(.16,1,.3,1);
+      --ease-in-out:   cubic-bezier(.76,0,.24,1);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+
+    body {
+      font-family: var(--f-body);
+      background: var(--sand);
+      color: var(--ink);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CURSOR */
+    .cursor-dot {
+      position: fixed; top:0; left:0; z-index:9999;
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--gold);
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: transform .15s var(--ease-out-expo), opacity .2s;
+    }
+    .cursor-ring {
+      position: fixed; top:0; left:0; z-index:9998;
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid var(--gold-2);
+      pointer-events: none;
+      transform: translate(-50%,-50%);
+      transition: transform .45s var(--ease-out-expo), width .3s, height .3s, border-color .3s;
+    }
+    body:has(a:hover) .cursor-ring,
+    body:has(button:hover) .cursor-ring {
+      width: 54px; height: 54px; border-color: var(--gold);
+    }
+
+    /* NOISE */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 1;
+      pointer-events: none;
+      opacity: .03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .9s var(--ease-out-expo), transform .9s var(--ease-out-expo);
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .22s; }
+    .reveal-delay-3 { transition-delay: .34s; }
+    .reveal-delay-4 { transition-delay: .46s; }
+
+    /* NAV */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:500;
+      display: flex; justify-content:space-between; align-items:center;
+      padding: 1.4rem 5vw;
+      transition: background .4s, border-color .4s, padding .4s;
+    }
+    nav.scrolled {
+      background: var(--fog);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(184,148,63,.18);
+      padding: 1rem 5vw;
+    }
+    .nav-logo {
+      font-family: var(--f-display);
+      font-size: 1.45rem; font-weight: 700;
+      color: var(--ink); letter-spacing: .04em;
+      text-decoration: none; line-height: 1;
+    }
+   
+ 
+
+    .nav-logo span { color: var(--gold); font-style: italic; }
+    .nav-links {
+      display: flex; list-style: none; gap: 2.8rem;
+      align-items: center;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      font-weight: 500; position: relative;
+      transition: color .25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left:0; right:100%;
+      height: 1px; background: var(--gold);
+      transition: right .3s var(--ease-out-expo);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { right: 0; }
+    .nav-cta {
+      font-family: var(--f-body); font-size: .78rem;
+      letter-spacing: .14em; text-transform: uppercase; font-weight: 500;
+      padding: .7rem 1.8rem; border: 1px solid var(--ink);
+      background: var(--ink); color: var(--gold-3);
+      cursor: pointer; transition: all .3s var(--ease-out-expo);
+    }
+    .nav-cta:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+   
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 12vh 5vw 10vh;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: .72rem; letter-spacing: .28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.6rem; font-weight: 500;
+      display: flex; align-items: center; gap: .8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold);
+    }
+    .hero-h1 {
+      font-family: var(--f-display);
+      font-size: clamp(3.2rem, 6vw, 5.5rem);
+      line-height: 1.05; font-weight: 700;
+      letter-spacing: -.01em; margin-bottom: 2rem;
+    }
+    .hero-h1 em { color: var(--gold); font-style: italic; }
+    .hero-h1 .line { overflow: hidden; display: block; }
+    .hero-h1 .line span {
+      display: block;
+      animation: slideUp .9s var(--ease-out-expo) both;
+    }
+    .hero-h1 .line:nth-child(2) span { animation-delay: .15s; }
+    .hero-h1 .line:nth-child(3) span { animation-delay: .28s; }
+    .hero-p {
+      color: var(--muted); font-size: 1.05rem; line-height: 1.75;
+      max-width: 420px; margin-bottom: 2.8rem; font-weight: 300;
+      animation: fadeUp 1s var(--ease-out-expo) .4s both;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 1s var(--ease-out-expo) .55s both;
+    }
+    .btn-fill {
+      display: inline-flex; align-items: center; gap: .7rem;
+      padding: .95rem 2.2rem; background: var(--ink); color: var(--gold-3);
+      text-decoration: none; font-size: .82rem; letter-spacing: .12em;
+      text-transform: uppercase; font-weight: 500;
+      border: 1px solid var(--ink); transition: all .3s var(--ease-out-expo);
+      cursor: pointer;
+    }
+    .btn-fill:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: .7rem;
+      padding: .95rem 2.2rem; background: transparent; color: var(--ink);
+      text-decoration: none; font-size: .82rem; letter-spacing: .12em;
+      text-transform: uppercase; font-weight: 500;
+      border: 1px solid rgba(15,13,9,.25); transition: all .3s var(--ease-out-expo);
+      cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--ink); background: var(--ink); color: var(--gold-3); }
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      padding-top: 2rem; border-top: 1px solid rgba(184,148,63,.2);
+      animation: fadeUp 1s var(--ease-out-expo) .7s both;
+    }
+    .hero-stat-num {
+      font-family: var(--f-display); font-size: 2.2rem; color: var(--gold); display: block;
+    }
+    .hero-stat-lbl {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); font-weight: 500;
+    }
+    .hero-right {
+      position: relative; overflow: hidden;
+      animation: fadeIn 1.4s var(--ease-out-expo) .1s both;
+    }
+    .hero-img-main {
+      position: absolute; inset: 0;
+      background: url("images/oil-bio.jpg.jpeg") center/cover no-repeat;
+      transform: scale(1.05);
+      transition: transform 8s linear;
+    }
+    .hero-img-main.loaded { transform: scale(1); }
+    .hero-right::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to right, var(--sand) 0%, transparent 40%);
+    }
+    .hero-badge {
+      position: absolute; bottom: 8%; right: 6%; z-index: 3;
+      width: 110px; height: 110px; border-radius: 50%;
+      background: var(--gold); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
+    }
+    .hero-badge svg {
+      position: absolute; width: 100%; height: 100%;
+      animation: spin 30s linear infinite;
+    }
+    .hero-badge-inner {
+      font-family: var(--f-display); font-size: 1.6rem; color: var(--ink); font-weight: 700;
+    }
+
+    /* MARQUEE */
+    .marquee-band {
+      background: var(--ink); overflow: hidden;
+      padding: .9rem 0; position: relative; z-index: 2;
+    }
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 1.6rem;
+      padding: 0 1.6rem;
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold-2); font-weight: 500;
+    }
+    .marquee-item::after { content: '✦'; color: var(--gold); font-size: .6rem; }
+
+    /* PRODUCTS */
+    #produits {
+      padding: 8rem 5vw;
+      background: var(--sand);
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 4rem;
+    }
+    .section-kicker {
+      font-size: .72rem; letter-spacing: .22em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: .7rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .section-kicker::before { content:''; width:30px; height:1px; background:var(--gold); display:block; }
+    .section-h2 {
+      font-family: var(--f-display); font-size: clamp(2rem,4vw,3.4rem);
+      line-height: 1.1; font-weight: 700;
+    }
+    .section-h2 em { color:var(--gold); font-style:italic; }
+    .see-all {
+      font-size: .75rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none; font-weight: 500;
+      display: flex; align-items: center; gap: .5rem;
+      transition: color .25s;
+    }
+    .see-all:hover { color: var(--gold); }
+    .see-all::after { content: '→'; font-size: .9rem; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .product-card {
+      position: relative; overflow: hidden;
+      background: white;
+      border: 1px solid rgba(184,148,63,.12);
+      display: flex; flex-direction: column;
+      transition: box-shadow .4s var(--ease-out-expo), transform .4s var(--ease-out-expo);
+      cursor: pointer;
+    }
+    .product-card.featured { grid-row: span 2; }
+    .product-card:hover {
+      box-shadow: 0 32px 80px rgba(15,13,9,.11);
+      transform: translateY(-4px);
+    }
+    .product-img {
+      width: 100%; overflow: hidden;
+      aspect-ratio: 3/2;
+      flex-shrink: 0;
+    }
+    .product-card.featured .product-img { aspect-ratio: 3/4; }
+    .product-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .7s var(--ease-out-expo);
+      display: block;
+    }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    .product-body { padding: 1.6rem; flex: 1; display: flex; flex-direction: column; }
+    .product-tag {
+      display: inline-block; font-size: .65rem; letter-spacing: .18em;
+      text-transform: uppercase; font-weight: 500;
+      color: var(--gold); border: 1px solid rgba(184,148,63,.35);
+      padding: .28rem .7rem; margin-bottom: 1rem;
+    }
+    .product-name {
+      font-family: var(--f-display); font-size: 1.25rem; font-weight: 700;
+      margin-bottom: .5rem; line-height: 1.2;
+    }
+    .product-card.featured .product-name { font-size: 1.7rem; }
+    .product-desc {
+      font-size: .9rem; color: var(--muted); line-height: 1.65;
+      margin-bottom: 1.4rem; font-weight: 300; flex: 1;
+    }
+    .product-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 1.2rem; border-top: 1px solid rgba(184,148,63,.15);
+    }
+    .product-price {
+      font-family: var(--f-display); font-size: 1.5rem; color: var(--gold); font-weight: 700;
+    }
+    .product-price small { font-size: .7rem; color: var(--muted); font-family: var(--f-body); font-weight: 300; }
+    .product-btn {
+      font-size: .72rem; letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 500; padding: .65rem 1.4rem;
+      background: var(--ink); color: var(--gold-3);
+      border: none; cursor: pointer; transition: all .28s var(--ease-out-expo);
+    }
+    .product-btn:hover { background: var(--gold); color: var(--ink); }
+
+    /* RECETTES — CORRECTION BUG : styles manquants */
+    #recettes {
+      padding: 8rem 5vw;
+      background: var(--sand-2);
+    }
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .recipe-card {
+      background: var(--white);
+      border: 1px solid rgba(184,148,63,.12);
+      overflow: hidden;
+      transition: box-shadow .4s var(--ease-out-expo), transform .4s var(--ease-out-expo);
+      cursor: default;
+    }
+    .recipe-card:hover {
+      box-shadow: 0 32px 80px rgba(15,13,9,.11);
+      transform: translateY(-4px);
+    }
+    .recipe-img {
+      height: 260px;
+      overflow: hidden;
+    }
+    .recipe-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform .6s var(--ease-out-expo);
+      display: block;
+    }
+    .recipe-card:hover .recipe-img img { transform: scale(1.06); }
+    .recipe-body { padding: 1.5rem; }
+    .recipe-country {
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: .8rem; font-weight: 600;
+    }
+    .recipe-title {
+      font-family: var(--f-display);
+      font-size: 1.4rem; font-weight: 700;
+      margin-bottom: .8rem; line-height: 1.2;
+    }
+    .recipe-desc {
+      color: var(--muted); line-height: 1.7; font-size: .95rem; font-weight: 300;
+    }
+
+    /* ORDER */
+    #commander {
+      background: var(--ink-2);
+      color: var(--sand); /* CORRECTION BUG : couleur de texte explicite manquante */
+      position: relative; overflow: hidden;
+      padding: 8rem 5vw;
+    }
+    #commander::before {
+      content: '';
+      position: absolute; top: -120px; right: -80px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(184,148,63,.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #commander::after {
+      content: '';
+      position: absolute; bottom: -80px; left: 5%;
+      width: 1px; height: 200px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+    }
+    .order-wrap {
+      display: grid; grid-template-columns: 5fr 6fr;
+      gap: 6rem; align-items: start;
+      position: relative; z-index: 1;
+    }
+    .order-info .section-kicker { color: var(--gold-2); }
+    .order-info .section-kicker::before { background: var(--gold-2); }
+    .order-h2 {
+      font-family: var(--f-display); font-size: clamp(2rem,3.5vw,3rem);
+      line-height: 1.12; font-weight: 700; color: var(--gold-3); margin-bottom: 1.5rem;
+    }
+    .order-desc {
+      color: rgba(242,234,216,.5); font-size: 1rem; line-height: 1.75;
+      font-weight: 300; margin-bottom: 2.5rem;
+    }
+    .features-list { list-style: none; }
+    .features-list li {
+      display: flex; align-items: center; gap: 1rem;
+      padding: .9rem 0; border-bottom: 1px solid rgba(242,234,216,.06);
+      color: rgba(242,234,216,.7); font-size: .95rem;
+    }
+    .features-list li:last-child { border-bottom: none; }
+    .feat-icon {
+      width: 34px; height: 34px; flex-shrink: 0;
+      background: rgba(184,148,63,.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .9rem;
+    }
+    .zones {
+      margin-top: 3rem; padding: 1.4rem;
+      border: 1px solid rgba(184,148,63,.18);
+      background: rgba(184,148,63,.04);
+    }
+    .zones-title {
+      font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--gold-2); font-weight: 500; margin-bottom: 1rem;
+    }
+    .zones-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: .6rem;
+    }
+    .zone-item {
+      font-size: .8rem; color: rgba(242,234,216,.55); font-weight: 300;
+      padding: .4rem 0;
+    }
+    .zone-item::before { content: '· '; color: var(--gold); }
+    .order-form {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(184,148,63,.12);
+      padding: 2.5rem;
+    }
+    .form-title {
+      font-family: var(--f-display); font-size: 1.4rem; color: var(--gold-3);
+      margin-bottom: 2rem; font-weight: 700;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;
+    }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    .form-group:last-of-type { margin-bottom: 0; }
+    .form-label {
+      font-size: .67rem; letter-spacing: .17em; text-transform: uppercase;
+      color: rgba(212,175,106,.65); font-weight: 500;
+    }
+    .form-input, .form-select, .form-textarea {
+      width: 100%; padding: .85rem 1rem;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(184,148,63,.18);
+      color: var(--sand); font-family: var(--f-body); font-size: .95rem;
+      outline: none; transition: border-color .25s, background .25s;
+      appearance: none;
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: rgba(242,234,216,.22); }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold); background: rgba(255,255,255,.08);
+    }
+    .form-select { cursor: pointer; }
+    .form-select option { background: var(--ink-2); color: var(--sand); }
+    .form-textarea { resize: vertical; min-height: 90px; }
+
+    /* CORRECTION BUG : phone-wrap en flex colonne */
+    .phone-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .qty-wrap {
+      display: flex; align-items: stretch; border: 1px solid rgba(184,148,63,.18);
+    }
+    .qty-btn {
+      width: 48px; background: rgba(184,148,63,.1); border: none;
+      color: var(--gold); font-size: 1.3rem; cursor: pointer;
+      transition: background .2s; font-family: var(--f-body);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qty-btn:hover { background: rgba(184,148,63,.25); }
+    .qty-input {
+      flex: 1; text-align: center; background: rgba(255,255,255,.05);
+      border: none; border-left: 1px solid rgba(184,148,63,.18);
+      border-right: 1px solid rgba(184,148,63,.18);
+      color: var(--sand); font-family: var(--f-body); font-size: 1rem;
+      outline: none; padding: .85rem;
+    }
+    .pkg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+    .pkg-card {
+      border: 1px solid rgba(184,148,63,.18); padding: 1rem;
+      cursor: pointer; transition: all .25s var(--ease-out-expo);
+      position: relative; background: rgba(255,255,255,.03);
+    }
+    .pkg-card:hover { border-color: rgba(184,148,63,.4); }
+    .pkg-card.active { border-color: var(--gold); background: rgba(184,148,63,.08); }
+    .pkg-card.active::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+    }
+    .pkg-card.active::after {
+      content: '✓'; position: absolute; top: .6rem; right: .7rem;
+      font-size: .7rem; color: var(--gold); font-weight: 700;
+    }
+    .pkg-emoji { font-size: 1.3rem; margin-bottom: .4rem; display: block; }
+    .pkg-name { font-size: .85rem; color: var(--gold-3); font-weight: 500; margin-bottom: .15rem; }
+    .pkg-price { font-size: .75rem; color: rgba(242,234,216,.4); }
+    .total-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 1.4rem; margin-top: 1.4rem;
+      background: rgba(184,148,63,.07); border: 1px solid rgba(184,148,63,.2);
+    }
+    .total-label { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(242,234,216,.45); }
+    .total-amount { font-family: var(--f-display); font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+    .wa-submit {
+      width: 100%; margin-top: 1rem;
+      display: flex; align-items: center; justify-content: center; gap: .8rem;
+      padding: 1.1rem; background: #25D366; border: none;
+      color: white; font-family: var(--f-body); font-size: .85rem;
+      letter-spacing: .14em; text-transform: uppercase; font-weight: 500;
+      cursor: pointer; transition: all .3s var(--ease-out-expo);
+    }
+    .wa-submit:hover { background: #1ebe5c; }
+    .wa-icon { font-size: 1.2rem; }
+    .form-note {
+      text-align: center; margin-top: .8rem;
+      font-size: .72rem; color: rgba(242,234,216,.3); line-height: 1.5;
+    }
+    .label-required { color: var(--gold); font-size: .75rem; }
+    .label-opt { color: rgba(212,175,106,.4); font-size: .65rem; letter-spacing: .1em; text-transform: none; font-weight: 400; }
+    .product-line { display: grid; grid-template-columns: 1fr auto; gap: .7rem; align-items: stretch; }
+    .qty-inline { min-width: 130px; }
+    .line-subtotal { margin-top: .4rem; font-size: .78rem; color: var(--gold-2); min-height: 1.1rem; font-weight: 500; letter-spacing: .04em; }
+    .product-divider { display: flex; align-items: center; gap: .8rem; margin: .3rem 0; }
+    .divider-line { flex: 1; height: 1px; background: rgba(184,148,63,.15); }
+    .divider-label { font-size: .67rem; letter-spacing: .15em; text-transform: uppercase; color: rgba(212,175,106,.4); white-space: nowrap; font-weight: 500; }
+    .summary-line { display: flex; justify-content: space-between; font-size: .82rem; color: rgba(242,234,216,.55); padding: .35rem 0; border-bottom: 1px solid rgba(184,148,63,.08); }
+    .summary-line:last-child { border-bottom: none; }
+    .summary-line .s-name { font-weight: 300; }
+    .summary-line .s-price { color: var(--gold-2); font-weight: 500; }
+
+    /* ABOUT */
+    #apropos {
+      padding: 8rem 5vw;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .about-imgs { position: relative; aspect-ratio: 3/4; }
+    .about-img-main {
+      position: absolute; inset: 0;
+     background: url("images/lot-caverne.jpeg") center/cover no-repeat;
+    }
+   
+    .about-year {
+      position: absolute; top: 1.5rem; left: -1.5rem;
+      background: var(--gold); color: var(--ink);
+      padding: 1.2rem 1rem; text-align: center;
+      font-family: var(--f-display); line-height: 1;
+    }
+    .about-year strong { font-size: 2rem; display: block; }
+    .about-year span { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; font-family: var(--f-body); font-weight: 500; }
+    .about-text .section-kicker { margin-bottom: .8rem; }
+    .about-h2 {
+      font-family: var(--f-display); font-size: clamp(2rem,3.5vw,3rem);
+      line-height: 1.12; font-weight: 700; margin-bottom: 1.6rem;
+    }
+    .about-h2 em { color: var(--gold); font-style: italic; }
+    .about-p { color: var(--muted); font-size: 1rem; line-height: 1.8; margin-bottom: 1rem; font-weight: 300; }
+    .about-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+    .about-num-card { padding: 1.4rem; border: 1px solid rgba(184,148,63,.18); }
+    .about-num-card strong { font-family: var(--f-display); font-size: 2rem; color: var(--gold); display: block; margin-bottom: .2rem; }
+    .about-num-card span { font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      padding: 3.5rem 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-logo { font-family: var(--f-display); font-size: 1.4rem; color: var(--gold); font-weight: 700; }
+    .footer-logo span { font-style: italic; }
+    .footer-copy { font-size: .8rem; color: rgba(242,234,216,.3); }
+    .footer-links { display: flex; gap: 1.8rem; }
+    .footer-links a {
+      text-decoration: none; color: rgba(242,234,216,.4);
+      font-size: .8rem; letter-spacing: .08em; transition: color .25s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* WHATSAPP FLOAT */
+    .wa-float {
+      position: fixed; bottom: 1.8rem; right: 1.8rem; z-index: 400;
+      width: 58px; height: 58px; border-radius: 50%;
+      background: #25D366; display: flex; align-items: center;
+      justify-content: center; font-size: 1.7rem;
+      text-decoration: none; box-shadow: 0 8px 30px rgba(37,211,102,.4);
+      transition: transform .3s var(--ease-out-expo), box-shadow .3s;
+    }
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 14px 40px rgba(37,211,102,.5); }
+    .wa-float::before {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      border: 1px solid rgba(37,211,102,.3);
+      animation: ping 2s cubic-bezier(0,0,.2,1) infinite;
+    }
+
+    /* ANIMATIONS */
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to   { transform: translateY(0);    opacity: 1; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes ping {
+      75%, 100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      nav { padding: 1.1rem 5vw; }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 9rem 5vw 5rem; }
+      .products-grid { grid-template-columns: 1fr 1fr; }
+      .product-card.featured { grid-row: auto; }
+      .recipes-grid { grid-template-columns: 1fr; }
+      .order-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      #apropos { grid-template-columns: 1fr; }
+      .about-imgs { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+    @media (max-width: 600px) {
+      .products-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .pkg-grid { grid-template-columns: 1fr 1fr; }
+      .zones-grid { grid-template-columns: 1fr 1fr; }
+      .recipes-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <nav id="navbar">
+    
+   <a href="#" class="nav-logo">Carthage <span>Caverne</span></a>
+    <ul class="nav-links">
+      <li><a href="#produits">Produits</a></li>
+      <li><a href="#commander">Commander</a></li>
+      <li><a href="#recettes">Recettes</a></li>
+      <li><a href="#apropos">Notre Histoire</a></li>
+    </ul>
+    <button class="nav-cta" onclick="scroll2('commander')">Commander →</button>
+  </nav>
+
+  <section class="hero">
+  
+    <div class="hero-left">
+      <p class="hero-eyebrow">Récolte Artisanale — Tunisie 2026</p>
+      <h1 class="hero-h1">
+        <span class="line"><span>Extra </span></span>
+        <span class="line"><span><em>virgin</em></span></span>
+        <span class="line"><span><em>olive</em></span></span>
+        <span class="line"><span>oil.</span></span>
+      </h1>
+      <p class="hero-p">
+        Notre huile d’olive extra vierge offre une qualité élevée, 100 % naturelle, avec des avantages compétitifs qui la rendent appréciée au niveau international et accessible à un prix attractif.
+      </p>
+      <div class="hero-actions">
+        <a href="#produits" class="btn-fill">Découvrir la collection</a>
+        <a href="#commander" class="btn-ghost">Commander </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <span class="hero-stat-num">2e producteur</span>
+          <span class="hero-stat-lbl">mondial</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">+50</span>
+          <span class="hero-stat-lbl">marchés internationaux</span>
+        </div>
+        <div>
+          <span class="hero-stat-num">100%</span>
+          <span class="hero-stat-lbl">Naturel</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-img-main" id="heroImg"></div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 100 100">
+          <path id="circlePath" d="M 50,50 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="none"/>
+          <text font-size="10.5" fill="#0f0d09" font-family="DM Sans,sans-serif" font-weight="600" letter-spacing="2.2">
+            <textPath href="#circlePath">CERTIFIÉ BIO · TUNISIE · PREMIUM ·</textPath>
+          </text>
+        </svg>
+        <div>
+          <div class="hero-badge-inner">🫒</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-band">
+    <div class="marquee-track" id="marqueeTrack">
+      <span class="marquee-item">Pressée à Froid</span>
+      <span class="marquee-item">Extra Vierge</span>
+      <span class="marquee-item">100% Naturel</span>
+      <span class="marquee-item">Livraison 24h</span>
+      <span class="marquee-item">Tunisie Authentique</span>
+       <span class="marquee-item">Pressée à Froid</span>
+      <span class="marquee-item">Extra Vierge</span>
+      <span class="marquee-item">100% Naturel</span>
+      <span class="marquee-item">Livraison 24h</span>
+      <span class="marquee-item">Tunisie Authentique</span>
+      
+    </div>
+  </div>
+
+  <section id="produits">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-kicker">Notre Gamme</p>
+        <h2 class="section-h2"> Huile d’olive <em>extra vierge</em></h2>
+      </div>
+      <a href="#commander" class="see-all">Tout commander</a>
+    </div>
+    <div class="products-grid">
+      <!-- CORRECTION BUG : selectProduct(name, price) → selectProduct(name) uniquement, price ignoré -->
+      <div class="product-card featured reveal reveal-delay-1" onclick="selectProduct('Extra virgin olive oil')">
+        <div class="product-img">
+          <img src="images/carthage-caverne.jpg"  alt="Huile Classique">
+        </div>
+        <div class="product-body">
+          <span class="product-tag">✦ Bestseller</span>
+          <h3 class="product-name">Extra virgin<br>Olive oil</h3>
+          <p class="product-desc">Première pression à froid, possibilité de certification Bio.</p>
+          <div class="product-footer">
+            <div class="product-price">5.4$<small>/ 500ml</small></div>
+            <button class="product-btn">Choisir</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-2" onclick="selectProduct('spray oil')">
+        <div class="product-img">
+          <img src="images/mini-oil.jpg.jpeg" alt="Prestige">
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Prestige</span>
+          <h3 class="product-name">Spray oil</h3>
+          <p class="product-desc">Récoltée à la main, pressée facilement.</p>
+          <div class="product-footer">
+            <div class="product-price">3.1$<small>/ 250ml</small></div>
+            <button class="product-btn">Choisir</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="product-card reveal reveal-delay-2" onclick="selectProduct('Oil bio')">
+        <div class="product-img">
+          <img src="images/oil-bio.jpg.jpeg" alt="Bio">
+        </div>
+        <div class="product-body">
+          <span class="product-tag" style="color:#4a8c6a;border-color:rgba(74,140,106,.35);">Bio Certifié</span>
+          <h3 class="product-name">Oil bio</h3>
+          <p class="product-desc">100% biologique. Acidité < 0.8% .</p>
+          <div class="product-footer">
+            <div class="product-price">7.92$ <small>/ 750ml</small></div>
+            <button class="product-btn">Choisir</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-3" onclick="selectProduct(' Echantiant Coffret de Luxe')">
+        <div class="product-img">
+          <img src="images/echantillant-coffret.jpeg"    alt="Coffret">
+        </div>
+        <div class="product-body">
+          <span class="product-tag" style="color:#c8a96e;border-color:rgba(200,169,110,.35);">Luxe</span>
+          <h3 class="product-name"> Echantiant Coffret de Luxe</h3>
+          <p class="product-desc">Idéal pour offrir. Boîte premium .</p>
+          <div class="product-footer">
+            
+            <button class="product-btn">Choisir</button>
+          </div>
+        </div>
+      </div>
+      <div class="product-card reveal reveal-delay-4" onclick="selectProduct('Gold big Edition')">
+        <div class="product-img">
+          <img src="images/big-eddition.jpeg" alt="Gold Reserve">
+        </div>
+        <div class="product-body">
+          <span class="product-tag" style="color:#d4af37;border-color:rgba(212,175,55,.35);">Édition Limitée</span>
+          <h3 class="product-name">Gold big Edition</h3>
+          <p class="product-desc"> Saveurs raffinées, stock limité.</p>
+          <div class="product-footer">
+            <div class="product-price">10.3$<small>/ 1l</small></div>
+            <button class="product-btn">Choisir</button>
+          </div>
+        </div>
+      </div>
+       <div class="product-card reveal reveal-delay-5" onclick="selectProduct('Citerne Oil')">
+        <div class="product-img">
+          <img src="images/citerne-caverne.jpeg" alt="Gold Reserve">
+        </div>
+        <div class="product-body">
+          <span class="product-tag" style="color:#d4af37;border-color:rgba(212,175,55,.35);">Citerne</span>
+          <h3 class="product-name">Citerne Caverne</h3>
+          <p class="product-desc">stock limité</p>
+          <div class="product-footer">
+            <div class="product-price">46.42$</div>
+            <button class="product-btn">Choisir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recettes">
+    <div class="section-head reveal">
+      <div>
+        <p class="section-kicker">Cuisine Internationale</p>
+        <h2 class="section-h2">Nos huiles dans des recettes <em>du monde</em></h2>
+      </div>
+    </div>
+    <div class="recipes-grid">
+      <div class="recipe-card reveal reveal-delay-1">
+        <div class="recipe-img">
+          <img src="images/poutine.jpg" alt="crudo de saumon">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-country"> Canada</div>
+          <h3 class="recipe-title">Crudo de Saumon </h3>
+          <p class="recipe-desc">Une version premium de la célèbre crudo de saumon canadienne Tranché finement et relevé d’agrumes, d'huile d'olive extra vierge Carthage Caverne et de quelques herbes.</p>
+        </div>
+      </div>
+      <div class="recipe-card reveal reveal-delay-2">
+        <div class="recipe-img">
+          <img src="images/saleeg.png" alt="saleeg">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-country"> Arabie Saoudite</div>
+          <h3 class="recipe-title">Saleeg</h3>
+          <p class="recipe-desc">Riz crémeux traditionnel saoudien   cuit dans un bouillon de viande et du lait, servi avec de la viande rôtie ou bouillie par-dessus et sublimé par quelques gouttes de notre huile d'olive premium pour une touche méditerranéenne raffinée.</p>
+        </div>
+      </div>
+      <div class="recipe-card reveal reveal-delay-3">
+        <div class="recipe-img">
+          <img src="images/salade-mechweya.jpg" alt="Salade Méditerranéenne">
+        </div>
+        <div class="recipe-body">
+          <div class="recipe-country"> Tunisie </div>
+          <h3 class="recipe-title">Salade Mechouia </h3>
+          <p class="recipe-desc">Une salade froide composée de poivrons, tomates, ail et oignons grillés, finement hachés et assaisonnés d'huile d'olive carthage caverne, de carvi et de coriandre,  garnie de thon, d'œufs durs et d'olives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="commander">
+    <div class="order-wrap">
+      <div class="order-info reveal">
+        <p class="section-kicker">Commande Directe</p>
+        <h2 class="order-h2">Livraison partout 🚚</h2>
+        <p class="order-desc">Commandez directement depuis notre boutique. Nous vous contactons par WhatsApp pour confirmer et assurer la livraison dans les meilleurs délais.</p>
+        <ul class="features-list">
+          <li><span class="feat-icon">🚚</span> Livraison express 24h–48h</li>
+          <li><span class="feat-icon">💵</span> Paiement à la livraison</li>
+          <li><span class="feat-icon">🎁</span> Packaging cadeau sur demande</li>
+          <li><span class="feat-icon">💬</span> Confirmation WhatsApp immédiate</li>
+          <li><span class="feat-icon">🌿</span> Produits 100% naturels garantis</li>
+         
+        </ul>
+        <div class="zones">
+          <p class="zones-title">Zones de livraison </p>
+          <div class="zones-grid">
+            <span class="zone-item">Tunis</span>
+            <span class="zone-item">Sfax</span>
+            <span class="zone-item">Sousse</span>
+            <span class="zone-item">Nabeul</span>
+            <span class="zone-item">Monastir</span>
+            <span class="zone-item">Bizerte</span>
+            <span class="zone-item">Gabès</span>
+            <span class="zone-item">Mahdia</span>
+            <span class="zone-item">Kairouan</span>
+          </div>
+        </div>
+      </div>
+       <div class="zones">
+          <p class="zones-title">Zones d'exportation </p>
+          <div class="zones-grid">
+            <span class="zone-item">Canada</span>
+            <span class="zone-item"> Arabie Saudite</span>
+            
+          </div>
+        </div>
+      </div>
+
+      <div class="order-form reveal reveal-delay-2">
+        <p class="form-title">Votre commande</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input class="form-input" id="nom" type="text" placeholder="Ahmed Ben Ali"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Téléphone</label>
+            <!-- CORRECTION BUG : phone-wrap en colonne, select + input empilés -->
+            <div class="phone-wrap">
+              <select id="countryCode" class="form-select">
+                <option value="+216">🇹🇳 +216 Tunisie</option>
+                <option value="+1">🇨🇦 +1 Canada</option>
+                <option value="+966">🇸🇦 +966 Arabie Saoudite</option>
+              </select>
+              <input class="form-input" id="tel" type="tel" placeholder="58 012 456"/>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Adresse de livraison</label>
+          <input class="form-input" id="adresse" type="text" placeholder="Ville, Rue, N°..."/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Produit 1 <span class="label-required">*</span></label>
+          <div class="product-line">
+            <select class="form-select product-select" id="produit1" onchange="updateTotal()">
+              <option value="">— Sélectionner un produit —</option>
+              <option value="extra virgin olive oil">extra virgin olive oil — 5.4$</option>
+              <option value="spray oil">Spray oil— 3.1$</option>
+              <option value="oil bio">oil bio — 7.92$</option>
+              <option value="echantillant-coffret">echantillant-coffret — 0$</option>
+              <option value="Gold big Edition">Gold big edition — 10.3$</option>
+              <option value="citerne caverne">citerne caverne —46.42$</option>
+            </select>
+            <div class="qty-wrap qty-inline">
+              <button class="qty-btn" type="button" onclick="chgQty('qty1',-1)">−</button>
+              <input class="qty-input" type="number" id="qty1" value="1" min="1" max="99" onchange="updateTotal()"/>
+              <button class="qty-btn" type="button" onclick="chgQty('qty1',1)">+</button>
+            </div>
+          </div>
+          <div class="line-subtotal" id="sub1"></div>
+        </div>
+
+        <div class="product-divider">
+          <span class="divider-line"></span>
+          <span class="divider-label">+ Ajouter un 2ème produit</span>
+          <span class="divider-line"></span>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Produit 2 <span class="label-opt">(optionnel)</span></label>
+          <div class="product-line">
+             <select class="form-select product-select" id="produit2" onchange="updateTotal()">
+              <option value="">— Sélectionner un produit —</option>
+              <option value="extra virgin olive oil">extra virgin olive oil — 5.4$</option>
+              <option value="spray oil">Spray oil— 3.1$</option>
+              <option value="oil bio">oil bio — 7.92$</option>
+              <option value="echantillant-coffret">echantillant-coffret — 0$</option>
+              <option value="Gold big Edition">Gold big edition — 10.3$</option>
+              <option value="citerne caverne">citerne caverne —46.42$</option>
+            </select>
+            <div class="qty-wrap qty-inline">
+              <button class="qty-btn" type="button" onclick="chgQty('qty2',-1)">−</button>
+              <input class="qty-input" type="number" id="qty2" value="1" min="1" max="99" onchange="updateTotal()"/>
+              <button class="qty-btn" type="button" onclick="chgQty('qty2',1)">+</button>
+            </div>
+          </div>
+          <div class="line-subtotal" id="sub2"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Note spéciale</label>
+          <input class="form-input" id="note" type="text" placeholder="Instructions, message cadeau..."/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Type de packaging</label>
+          <div class="pkg-grid">
+            <div class="pkg-card active" onclick="chgPkg(this,0)">
+              <span class="pkg-emoji">🫙</span>
+              <div class="pkg-name">Standard</div>
+              <div class="pkg-price">Inclus</div>
+            </div>
+            <div class="pkg-card" onclick="chgPkg(this,8)">
+              <span class="pkg-emoji">🎁</span>
+              <div class="pkg-name">Coffret Cadeau</div>
+              <div class="pkg-price">+3.95$ </div>
+            </div>
+            <div class="pkg-card" onclick="chgPkg(this,15)">
+              <span class="pkg-emoji">✏️</span>
+              <div class="pkg-name">Personnalisé</div>
+              <div class="pkg-price">+7.04$ </div>
+            </div>
+            <div class="pkg-card" onclick="chgPkg(this,5)">
+              <span class="pkg-emoji">♻️</span>
+              <div class="pkg-name">Éco Premium</div>
+              <div class="pkg-price">+1.41$</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="summaryLines"></div>
+
+        <div class="total-bar">
+          <span class="total-label">Total estimé</span>
+          <span class="total-amount" id="totalAmt">— $</span>
+        </div>
+
+        <button class="wa-submit" onclick="submitOrder()">
+          <span class="wa-icon">💬</span>
+          Confirmer via WhatsApp
+        </button>
+        <p class="form-note">Vous serez redirigé vers WhatsApp pour finaliser votre commande avec notre équipe.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="apropos">
+    <div class="about-imgs reveal">
+      <div class="about-img-main"></div>
+      <div class="about-img-overlay"></div>
+      
+    </div>
+    <div class="about-text reveal reveal-delay-2">
+      <p class="section-kicker">Notre Histoire</p>
+      <h2 class="about-h2">Une tradition <em>familiale</em><br>Ambitieuse</h2>
+      <p class="about-p">L’huile d’olive de Carthage Caverne est bien plus qu’un produit ; c’est l’histoire d’un terroir tunisien. Après 18 mois de passion et de savoir-faire, elle est aujourd’hui prête à conquérir l’international.</p>
+      <p class="about-p">Notre ambition est simple : transformer cet “or liquide” en une marque de luxe incontournable au Canada et en Arabie Saoudite, en alliant authenticité et stratégie digitale moderne. Nous offrons au monde un produit pur, sain et chargé d’histoire.</p>
+      <div class="about-nums">
+        <div class="about-num-card">
+          <strong>2e producteur mondial </strong>
+          <span>leader de l’export bio</span>
+        </div>
+        <div class="about-num-card">
+          <strong>500+</strong>
+          <span>Clients satisfaits</span>
+        </div>
+        <div class="about-num-card">
+          <strong>+50</strong>
+          <span>marchés internationaux</span>
+        </div>
+        <div class="about-num-card">
+          <strong>100%</strong>
+          <span>Naturel & Bio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Carthage <span>Caverne</span></div>
+    <p class="footer-copy">© 2026 Carthage Caverne — Extra virgin olive oil, Tunisie.</p>
+    <div class="footer-links">
+      <a href="tel:+21658012456">+216 58 012 456</a>
+      <a href="https://wa.me/21658012456" target="_blank">WhatsApp</a>
+      <a href="https://instagram.com" target="_blank">Instagram</a>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/21658012456" class="wa-float" target="_blank" title="Commander sur WhatsApp">💬</a>
+
+  <script>
+    // Cursor
+    const dot  = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mx=0, my=0, rx=0, ry=0;
+    window.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+    (function loop() {
+      rx += (mx-rx)*.14; ry += (my-ry)*.14;
+      dot.style.left  = mx+'px'; dot.style.top  = my+'px';
+      ring.style.left = rx+'px'; ring.style.top = ry+'px';
+      requestAnimationFrame(loop);
+    })();
+
+    // Nav scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: .12 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Hero image
+    setTimeout(() => document.getElementById('heroImg').classList.add('loaded'), 100);
+
+    function scroll2(id) { document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+    // Prices
+    const PRICES = {
+    'Extra virgin olive oil' : 5.4,
+    'Spray oil': 3.1,
+    'Oil bio' : 7.92,
+    'Echantillant-coffret' : 0,
+    'Gold big edition' : 10.3,
+    'Citerne caverne' : 46.42,
+    };
+    let pkgExtra = 0;
+
+    // CORRECTION BUG : selectProduct ne prend qu'un paramètre (le prix est lu depuis PRICES)
+    function selectProduct(name) {
+      const s1 = document.getElementById('produit1');
+      const s2 = document.getElementById('produit2');
+      if (!s1.value || s1.value === name) {
+        s1.value = name;
+      } else if (!s2.value || s2.value === name) {
+        s2.value = name;
+      } else {
+        s1.value = name;
+      }
+      updateTotal();
+      document.getElementById('commander').scrollIntoView({behavior:'smooth'});
+    }
+
+    function chgQty(inputId, d) {
+      const el = document.getElementById(inputId);
+      el.value = Math.max(1, Math.min(99, parseInt(el.value||1) + d));
+      updateTotal();
+    }
+
+    function chgPkg(el, extra) {
+      document.querySelectorAll('.pkg-card').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      pkgExtra = extra;
+      updateTotal();
+    }
+
+    function updateTotal() {
+      const p1   = document.getElementById('produit1').value;
+      const p2   = document.getElementById('produit2').value;
+      const qty1 = parseInt(document.getElementById('qty1').value) || 1;
+      const qty2 = parseInt(document.getElementById('qty2').value) || 1;
+
+      const sub1El = document.getElementById('sub1');
+      let amt1 = 0;
+      if (p1 && PRICES[p1]) {
+        amt1 = PRICES[p1] * qty1;
+        sub1El.textContent = `${qty1} × ${PRICES[p1].toFixed(2)} $ = ${amt1.toFixed(2)} $`;
+      } else {
+        sub1El.textContent = '';
+      }
+
+      const sub2El = document.getElementById('sub2');
+      let amt2 = 0;
+      if (p2 && PRICES[p2]) {
+        amt2 = PRICES[p2] * qty2;
+        sub2El.textContent = `${qty2} × ${PRICES[p2].toFixed(2)} $ = ${amt2.toFixed(2)} $`;
+      } else {
+        sub2El.textContent = '';
+      }
+
+      const summaryEl = document.getElementById('summaryLines');
+      let summaryHTML = '';
+      if (p1 && PRICES[p1]) {
+        summaryHTML += `<div class="summary-line"><span class="s-name">${p1} ×${qty1}</span><span class="s-price">${amt1.toFixed(2)} $</span></div>`;
+      }
+      if (p2 && PRICES[p2]) {
+        summaryHTML += `<div class="summary-line"><span class="s-name">${p2} ×${qty2}</span><span class="s-price">${amt2.toFixed(2)} $</span></div>`;
+      }
+      if (pkgExtra > 0) {
+        const pkgName = document.querySelector('.pkg-card.active .pkg-name')?.textContent || 'Packaging';
+        summaryHTML += `<div class="summary-line"><span class="s-name">${pkgName}</span><span class="s-price">+${pkgExtra.toFixed(2)} $</span></div>`;
+      }
+      summaryEl.innerHTML = summaryHTML;
+
+      const grand = amt1 + amt2 + pkgExtra;
+      document.getElementById('totalAmt').textContent =
+        (grand > 0) ? grand.toFixed(2) + ' $' : '— $';
+    }
+
+    // CORRECTION BUG PRINCIPAL : accolade orpheline supprimée, validation unifiée
+    function submitOrder() {
+      const nom         = document.getElementById('nom').value.trim();
+      const countryCode = document.getElementById('countryCode').value;
+      const tel         = document.getElementById('tel').value.trim();
+      const fullPhone   = `${countryCode} ${tel}`;
+      const adresse     = document.getElementById('adresse').value.trim();
+      const p1          = document.getElementById('produit1').value;
+      const p2          = document.getElementById('produit2').value;
+      const qty1        = document.getElementById('qty1').value;
+      const qty2        = document.getElementById('qty2').value;
+      const note        = document.getElementById('note').value.trim();
+      const total       = document.getElementById('totalAmt').textContent;
+      const pkg         = document.querySelector('.pkg-card.active .pkg-name')?.textContent || 'Standard';
+
+      if (!nom || !tel || !adresse || !p1) {
+        alert('⚠️ Veuillez remplir tous les champs obligatoires (Nom, Téléphone, Adresse, et au moins le Produit 1).');
+        return;
+      }
+
+      // CORRECTION BUG : validation de longueur minimale cohérente
+      if (tel.length < 6) {
+        alert('⚠️ Veuillez entrer un numéro valide.');
+        return;
+      }
+
+      let produitsLine = `🛒 *Produit 1 :* ${p1} × ${qty1}`;
+      if (p2 && PRICES[p2]) {
+        produitsLine += `\n🛒 *Produit 2 :* ${p2} × ${qty2}`;
+      }
+
+      const msg =
+`🫒 *Nouvelle Commande — Carthage Caverne*
+
+👤 *Nom :* ${nom}
+📞 *Téléphone :* ${fullPhone}
+📍 *Adresse :* ${adresse}
+
+${produitsLine}
+🎁 *Packaging :* ${pkg}
+💰 *Total :* ${total}
+
+📝 *Note :* ${note || '—'}`;
+
+      window.open(`https://wa.me/21658012456?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
